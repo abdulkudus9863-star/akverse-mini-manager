@@ -22,7 +22,8 @@
   const p=photos.length?photos[photoIndex%photos.length]:null;let markup="";
   if(current==="home"){
    const cover=coverPhoto(),bg=cover?'<img class="mini-home-photo" src="'+urlFor(cover)+'" alt=""><div class="mini-home-shade"></div>':"";
-   markup=bg+'<div class="mini-home-date">'+fmtDate()+'</div><div class="mini-home-heart">♡</div><div class="mini-home-names">'+safe(names())+'</div><div class="mini-home-caption">A LITTLE WORLD OF MEMORIES</div><div class="mini-screen-sub">'+Math.max(0,daysUntil())+' DAYS TOGETHER</div>';
+   const remaining=daysUntil(),homeCount=remaining>0?remaining+" DAYS TO GO":remaining===0?"TODAY IS THE DAY":Math.abs(remaining)+" DAYS OF MEMORIES";
+   markup=bg+'<div class="mini-home-date">'+fmtDate()+'</div><div class="mini-home-heart">♡</div><div class="mini-home-names">'+safe(names())+'</div><div class="mini-home-caption">A LITTLE WORLD OF MEMORIES</div><div class="mini-screen-sub">'+homeCount+'</div>';
   }else if(current==="gallery"){
    const image=p?'<img class="mini-gallery-image" src="'+urlFor(p)+'" alt="'+safe(p.caption||p.name)+'">':'<div class="mini-gallery-placeholder">♡</div>';
    markup='<div class="mini-screen-kicker">YOUR MEMORIES</div>'+image+'<div class="mini-screen-copy">'+safe(p?.caption||p?.name||"Your gallery is waiting")+'</div><div class="mini-screen-sub">'+(photos.length?(photoIndex+1)+" / "+photos.length:"ADD PHOTOS IN MANAGER")+'</div>';
@@ -61,7 +62,7 @@
   $("miniSleepOverlay").addEventListener("click",wake);
   $("miniBrightness").addEventListener("input",e=>applyBrightness(e.target.value));
   $("miniResetView").addEventListener("click",()=>setRotation(-9,-16));
-  $("miniScreen").addEventListener("click",e=>{if(e.target.closest("button"))return;if(current==="gallery")nextPhoto(1);});
+  $("miniScreen").addEventListener("click",e=>{if(e.target.closest("button"))return;if(current==="gallery")nextPhoto(1);else nextPage();});
   const wrap=$("virtualDeviceWrap");
   wrap.addEventListener("pointerdown",e=>{if(e.target.closest(".virtual-screen"))return;drag={x:e.clientX,y:e.clientY,rx:rotation.x,ry:rotation.y};wrap.setPointerCapture?.(e.pointerId);});
   wrap.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;setRotation(drag.rx-dy*.35,drag.ry+dx*.4);});
