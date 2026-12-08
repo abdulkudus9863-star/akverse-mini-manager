@@ -1,34 +1,22 @@
-# AKVERSE MINI Manager — Phase 3
+# AKVERSE MINI Manager — Phase 4
 
-A mobile-first local content manager for the AKVERSE MINI memory device.
+Phase 4 adds the Virtual Mini simulator as a separate Manager workspace.
 
 ## Run locally
+Run `python -m http.server 8080` in this folder and open `http://localhost:8080`.
 
-1. Extract the project folder.
-2. Open a terminal in the folder.
-3. Run `python -m http.server 8080`.
-4. Open `http://localhost:8080` in a browser.
+## Virtual Mini features
+- Combined presentation: circular device preview plus external control studio.
+- CSS 3D-style device body with pointer/touch drag rotation.
+- Simulated Mini OS screens: Home, Gallery, Our Story, Special Day, Music information and Settings.
+- Screen navigation through both virtual touchscreen and external control buttons.
+- Gallery reads the existing IndexedDB photo store and displays the selected cover/photo.
+- Story, wedding date, favourite song and display preferences read from the existing saved content store.
+- Slideshow, brightness control, sleep/wake and simulated battery/storage indicators.
+- No third-party 3D runtime or remote dependency is required.
 
-Use a modern browser with IndexedDB, FileReader, Blob and Canvas support. The app does not require an internet connection after the files are available locally.
+## Safety and hardware boundary
+This is a browser simulation only. Battery percentage, storage status, touch response and device behaviour are simulated. No ESP32 connection, wireless transfer or physical hardware telemetry is implemented. Photos and content remain in the browser's existing Manager IndexedDB database.
 
-## Phase 3 additions
-
-- Persistent memory editor for couple names, message, special memory and favourite song.
-- Persistent wedding date, display style and device preferences.
-- Browser-local IndexedDB storage shared with the photo gallery.
-- Automatic saving while editing, plus the existing explicit save buttons.
-- Export a complete `AKVERSE-MINI-memory-package.json` containing the saved details and compressed photo data.
-- Restore a previously exported package into the browser. Restore replaces the current local gallery and content after confirmation.
-- Existing photo import, resize, captions, categories, cover selection and ordering remain available.
-
-## Important limitations
-
-- Content and photographs remain in the current browser's local storage until exported. Clearing browser data can erase them.
-- The export is a JSON package with photos embedded as data URLs. Keep the package private and backed up; it may be large.
-- Package export is not the final microSD firmware format. The ESP32 transfer endpoint, Wi-Fi pairing, chunked upload, storage verification and device-side decoding are still future phases.
-- The Sync button remains disabled. No physical device connection is claimed or implemented in this phase.
-- The UI and JavaScript have been syntax-checked. A full cross-browser, Android-device and ESP32 hardware test has not yet been performed.
-
-## Device target
-
-AKVERSE MINI · 1.28-inch circular 240×240 display · 16 GB photo storage target · local ESP32-hosted Wi-Fi application (planned).
+## Existing features
+The Phase 4 branch is based on the Phase 3 preview branch. Existing Manager pages and data stores are preserved; new files are `virtual-mini.css` and `virtual-mini.js`.
