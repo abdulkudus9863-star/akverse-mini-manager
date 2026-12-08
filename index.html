@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#090a0c">
   <title>AKVERSE MINI Manager</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="virtual-mini.css">
 </head>
 <body>
   <div class="app-shell">
@@ -20,6 +21,7 @@
         <button class="nav-item" data-page="photos"><span>▧</span> Photo gallery <i class="nav-count" id="photoCountSide">0</i></button>
         <button class="nav-item" data-page="story"><span>♡</span> Love story</button>
         <button class="nav-item" data-page="date"><span>◷</span> Special date</button>
+        <button class="nav-item" data-page="virtual-mini"><span>◉</span> Virtual Mini</button>
         <button class="nav-item" data-page="settings"><span>⚙</span> Device settings</button>
       </nav>
       <div class="side-bottom">
@@ -95,6 +97,63 @@
         <div class="date-layout"><div class="panel editor-panel"><div class="field"><label for="weddingDate">Wedding date</label><input id="weddingDate" type="date" value="2026-12-27"></div><div class="field"><label for="dateLabel">Display label</label><input id="dateLabel" value="Wedding day" placeholder="e.g. Wedding day"></div><div class="field"><label for="dateStyle">Date display style</label><select id="dateStyle"><option value="countdown">Countdown</option><option value="date">Date only</option><option value="both">Date and countdown</option></select></div><div class="save-row"><span class="save-state" id="dateSaveState">Draft changes</span><button class="button button-primary" id="saveDate">Save date</button></div></div><div class="date-preview"><div class="eyebrow">A DAY TO KEEP</div><div class="date-flower">✳</div><div class="date-day" id="dateDay">27</div><div class="date-month" id="dateMonth">DECEMBER 2026</div><div class="date-label-preview" id="dateLabelPreview">WEDDING DAY</div></div></div>
       </section>
 
+
+      <section class="page" id="page-virtual-mini">
+        <div class="virtual-page-head">
+          <div><div class="eyebrow">PHASE 4 / VIRTUAL DEVICE LAB</div><h1>Virtual <em>Mini</em></h1><p class="muted">Explore the little world before it becomes physical. This simulator reads your saved Manager content and photographs.</p></div>
+          <div class="virtual-head-actions"><span class="virtual-live-pill"><i></i> SIMULATION MODE</span><button class="button button-quiet" id="miniResetView">Reset view ↗</button></div>
+        </div>
+        <div class="virtual-layout">
+          <div class="virtual-stage panel" id="virtualStage">
+            <div class="virtual-stage-top"><span class="eyebrow">DEVICE PREVIEW / CONCEPT 01</span><span class="virtual-gesture-hint">DRAG TO ROTATE · TAP TO EXPLORE</span></div>
+            <div class="virtual-device-wrap" id="virtualDeviceWrap">
+              <div class="virtual-device" id="virtualDevice">
+                <div class="virtual-device-side"></div>
+                <div class="virtual-device-face">
+                  <div class="virtual-bezel">
+                    <div class="virtual-screen" id="miniScreen" aria-label="AKVERSE MINI simulated screen">
+                      <div class="mini-screen-status"><span id="miniStatusTime">09:41</span><span>♥　<span id="miniBattery">86%</span></span></div>
+                      <div class="mini-screen-content" id="miniScreenContent"></div>
+                      <div class="mini-screen-dots" id="miniScreenDots"><span class="selected"></span><span></span><span></span></div>
+                      <div class="mini-sleep-overlay" id="miniSleepOverlay" hidden><span>AK</span><small>TOUCH TO WAKE</small></div>
+                    </div>
+                  </div>
+                  <div class="virtual-device-rim"></div>
+                </div>
+              </div>
+            </div>
+            <div class="virtual-stage-foot"><span><i class="virtual-dot"></i> Virtual device online</span><span>1.28″ · 240 × 240 DISPLAY MODEL</span></div>
+          </div>
+          <aside class="virtual-controls">
+            <div class="panel virtual-control-panel">
+              <div class="virtual-panel-heading"><div><div class="eyebrow">MINI OS</div><h3>Screen navigation</h3></div><span class="tag">LIVE</span></div>
+              <div class="mini-nav-grid" role="group" aria-label="Virtual Mini screen navigation">
+                <button class="mini-nav-control active" data-mini-page="home"><span>⌂</span>Home</button>
+                <button class="mini-nav-control" data-mini-page="gallery"><span>▧</span>Gallery</button>
+                <button class="mini-nav-control" data-mini-page="story"><span>♡</span>Our story</button>
+                <button class="mini-nav-control" data-mini-page="date"><span>◷</span>Special day</button>
+                <button class="mini-nav-control" data-mini-page="music"><span>♫</span>Music</button>
+                <button class="mini-nav-control" data-mini-page="settings"><span>⚙</span>Settings</button>
+              </div>
+              <div class="mini-control-divider"></div>
+              <div class="virtual-panel-heading"><div><div class="eyebrow">INTERACTION</div><h3>Device controls</h3></div></div>
+              <div class="mini-action-row"><button class="button button-quiet" id="miniPrevious">← Previous</button><button class="button button-quiet" id="miniNext">Next →</button></div>
+              <div class="mini-action-row"><button class="button button-quiet" id="miniSlideshow">▶ Start slideshow</button><button class="button button-quiet" id="miniSleep">☾ Sleep</button></div>
+              <div class="field mini-brightness-field"><label for="miniBrightness">Display brightness <b id="miniBrightnessValue">75%</b></label><input id="miniBrightness" type="range" min="15" max="100" value="75"></div>
+            </div>
+            <div class="panel virtual-device-info">
+              <div class="virtual-panel-heading"><div><div class="eyebrow">SIMULATED TELEMETRY</div><h3>Device status</h3></div><span class="tag amber-tag">VIRTUAL</span></div>
+              <div class="mini-telemetry-row"><span>Battery level</span><b>86% <small>SIMULATED</small></b></div>
+              <div class="mini-telemetry-row"><span>Photo collection</span><b id="miniPhotoCount">0 photos</b></div>
+              <div class="mini-telemetry-row"><span>Photo data size</span><b id="miniStorageUsed">0 MB</b></div>
+              <div class="mini-telemetry-row"><span>Storage target</span><b>16 GB</b></div>
+              <p class="mini-telemetry-note">Battery and device storage are illustrative only. Photos remain in this browser's Manager database; no ESP32 connection is active.</p>
+            </div>
+          </aside>
+        </div>
+        <div class="virtual-bottom-note"><span>✧</span><p><b>One memory, two views.</b> Update your photos or personal details in Manager and reopen this section to preview the saved content on the virtual display.</p></div>
+      </section>
+
       <section class="page" id="page-settings">
         <div class="page-heading"><div class="eyebrow">04 / PERSONALISE THE EXPERIENCE</div><h1>Device <em>settings</em></h1><p class="muted">Choose how memories should appear on the circular display.</p></div>
         <div class="settings-list panel">
@@ -118,6 +177,7 @@
         <button class="mobile-nav-item" data-page="photos"><span>▧</span><small>Photos</small></button>
         <button class="mobile-nav-item" data-page="story"><span>♡</span><small>Story</small></button>
         <button class="mobile-nav-item" data-page="date"><span>◷</span><small>Date</small></button>
+        <button class="mobile-nav-item" data-page="virtual-mini"><span>◉</span><small>Virtual</small></button>
         <button class="mobile-nav-item" data-page="settings"><span>⚙</span><small>Settings</small></button>
       </nav>
     </main>
@@ -125,5 +185,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
   <script src="phase3.js"></script>
+  <script src="virtual-mini.js"></script>
 </body>
 </html>
