@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a0c">
+  <title>AKVERSE MINI Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="AKVERSE MINI home">
+        <span class="brand-mark">AK</span>
+        <span><b>AKVERSE MINI</b><small>MEMORY STUDIO</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span>◈</span> Overview</button>
+        <button class="nav-item" data-page="photos"><span>▧</span> Photo gallery <i class="nav-count" id="photoCountSide">0</i></button>
+        <button class="nav-item" data-page="story"><span>♡</span> Love story</button>
+        <button class="nav-item" data-page="date"><span>◷</span> Special date</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Device settings</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="connection-mini"><span class="status-dot"></span><span><b>Local workspace</b><small>Hardware not connected</small></span></div>
+        <div class="side-foot">A LITTLE WORLD OF MEMORIES</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">AK</span><b>AKVERSE MINI</b></div>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><b id="crumbTitle">Overview</b></div>
+        <div class="top-actions"><span class="offline-pill"><i></i> Offline-first</span><button class="avatar" aria-label="AKVERSE MINI">AK</button></div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="welcome-row">
+          <div><div class="eyebrow">YOUR PRIVATE MEMORY SPACE</div><h1>Good things,<br><em>kept close.</em></h1><p class="muted intro">Prepare the memories that will live inside your AKVERSE MINI.</p></div>
+          <div class="device-orbit" aria-label="Circular device concept"><div class="orbit-ring"></div><div class="device-face"><div class="device-speck"></div><div class="device-screen"><span class="screen-date">27 DEC</span><span class="screen-heart">♡</span><span class="screen-name">Samina &amp; Tashinul</span></div></div><span class="orbit-caption">MINI / CONCEPT 01</span></div>
+        </div>
+        <div class="device-status panel">
+          <div class="status-left"><div class="device-icon">◉</div><div><b>AKVERSE MINI</b><small><span class="status-dot amber"></span> Not connected yet</small></div></div>
+          <div class="status-right"><span class="tag">LOCAL PREVIEW</span><span class="muted small">Connect to the device's Wi-Fi after firmware setup.</span></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2>Memory studio</h2></div><span class="muted small">Phase 1 · Interface preview</span></div>
+        <div class="feature-grid">
+          <button class="feature-card" data-goto="photos"><span class="feature-icon">▧</span><span class="feature-title">Photo gallery</span><span class="feature-desc">Choose and arrange your favourite moments.</span><span class="feature-arrow">↗</span></button>
+          <button class="feature-card" data-goto="story"><span class="feature-icon">♡</span><span class="feature-title">Love story</span><span class="feature-desc">Names, a personal note and meaningful memories.</span><span class="feature-arrow">↗</span></button>
+          <button class="feature-card" data-goto="date"><span class="feature-icon">◷</span><span class="feature-title">Special date</span><span class="feature-desc">Keep the wedding date close at hand.</span><span class="feature-arrow">↗</span></button>
+          <button class="feature-card" data-goto="settings"><span class="feature-icon">⚙</span><span class="feature-title">Device settings</span><span class="feature-desc">Plan the display and slideshow behaviour.</span><span class="feature-arrow">↗</span></button>
+        </div>
+        <div class="bottom-grid">
+          <div class="panel progress-panel"><div class="panel-head"><div><div class="eyebrow">PREPARATION</div><h3>Collection progress</h3></div><span class="tag">DRAFT</span></div><div class="progress-track"><span id="progressBar"></span></div><div class="progress-meta"><span id="progressText">0 of 4 sections prepared</span><span id="progressPct">0%</span></div><p class="muted small">Your changes are currently a local preview in this browser. Device sync will be added in a later phase.</p></div>
+          <div class="panel next-panel"><div class="eyebrow">NEXT STEP</div><h3>Start with a cover photo</h3><p class="muted small">Choose one photograph that feels like the heart of this collection.</p><button class="button button-primary" data-goto="photos">Open photo gallery <span>↗</span></button></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-photos">
+        <div class="page-heading"><div class="eyebrow">01 / VISUAL MEMORIES</div><h1>Photo <em>gallery</em></h1><p class="muted">Build a thoughtful collection for the little screen. Your working draft is saved in this browser.</p></div>
+        <div class="photo-stats">
+          <div class="stat-card"><span class="stat-icon">▧</span><div><b id="photoCount">0</b><small>Photographs</small></div></div>
+          <div class="stat-card"><span class="stat-icon">♡</span><div><b id="coverStatus">Not selected</b><small>Cover photo</small></div></div>
+          <div class="stat-card"><span class="stat-icon">◫</span><div><b id="photoSize">0 MB</b><small>Compressed size</small></div></div>
+        </div>
+        <div class="upload-zone" id="dropZone"><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden><div class="upload-symbol">＋</div><h3>Add photographs</h3><p class="muted small">Drop files here or browse your phone gallery</p><button class="button button-primary" id="choosePhotos">Choose photos</button><span class="upload-hint">JPG, PNG or WebP · Up to 30 images · Large images are resized for the round display</span></div>
+        <div class="library-tools">
+          <div class="filter-tabs" role="group" aria-label="Filter photos">
+            <button class="filter-tab active" data-filter="all">All <span id="filterAll">0</span></button>
+            <button class="filter-tab" data-filter="couple">Couple</button>
+            <button class="filter-tab" data-filter="ceremony">Ceremony</button>
+            <button class="filter-tab" data-filter="family">Family</button>
+            <button class="filter-tab" data-filter="details">Details</button>
+          </div>
+          <div class="tool-actions"><select id="sortPhotos" aria-label="Sort photos"><option value="added">Recently added</option><option value="name">File name</option><option value="size">Smallest file</option></select><button class="button button-quiet" id="exportManifest">Export list</button></div>
+        </div>
+        <div class="gallery-toolbar"><div><h2>Your photographs <span class="count-bubble" id="photoCountLabel">0</span></h2><p class="muted small">Choose a cover, add captions, categorise and arrange your memories.</p></div><button class="button button-quiet" id="clearPhotos">Clear all</button></div>
+        <div class="photo-grid" id="photoGrid"><div class="empty-state"><span>▧</span><b>Your gallery is waiting</b><small>Add photographs to begin your collection.</small></div></div>
+        <div class="notice"><span>ⓘ</span><p>Photo drafts are stored locally in this browser using IndexedDB. They are not yet on the ESP32 or microSD card. Export a backup before clearing browser data or changing devices.</p></div>
+      </section>
+      <section class="page" id="page-story">
+        <div class="page-heading"><div class="eyebrow">02 / PERSONAL DETAILS</div><h1>Their <em>story</em></h1><p class="muted">A few words can turn a tiny device into something deeply personal.</p></div>
+        <div class="editor-layout"><div class="panel editor-panel">
+          <div class="field"><label for="coupleNames">Couple's names</label><input id="coupleNames" type="text" value="Samina Huda and Tashinul Huda" placeholder="Enter both names"></div>
+          <div class="field"><label for="personalMessage">Personal message</label><textarea id="personalMessage" rows="4" placeholder="Write a heartfelt message...">Vhkchu</textarea><small class="field-hint">This message can appear on the device's story screen.</small></div>
+          <div class="field"><label for="specialMemory">A special memory</label><textarea id="specialMemory" rows="4" placeholder="Describe a moment worth remembering...">C ghn</textarea></div>
+          <div class="field"><label for="favouriteSong">Their favourite song <span class="optional">OPTIONAL</span></label><input id="favouriteSong" type="text" placeholder="Song title — artist"></div>
+          <div class="save-row"><span class="save-state" id="storySaveState">Draft changes</span><button class="button button-primary" id="saveStory">Save details</button></div>
+        </div><aside class="preview-card"><div class="eyebrow">MESSAGE PREVIEW</div><div class="preview-heart">♡</div><blockquote id="messagePreview">Vhkchu</blockquote><div class="preview-line"></div><b id="namesPreview">Samina Huda and Tashinul Huda</b><small>WITH LOVE · AKVERSE MINI</small></aside></div>
+      </section>
+
+      <section class="page" id="page-date">
+        <div class="page-heading"><div class="eyebrow">03 / THE DAY TO REMEMBER</div><h1>Special <em>date</em></h1><p class="muted">Set the date that gives this collection its meaning.</p></div>
+        <div class="date-layout"><div class="panel editor-panel"><div class="field"><label for="weddingDate">Wedding date</label><input id="weddingDate" type="date" value="2026-12-27"></div><div class="field"><label for="dateLabel">Display label</label><input id="dateLabel" value="Wedding day" placeholder="e.g. Wedding day"></div><div class="field"><label for="dateStyle">Date display style</label><select id="dateStyle"><option value="countdown">Countdown</option><option value="date">Date only</option><option value="both">Date and countdown</option></select></div><div class="save-row"><span class="save-state" id="dateSaveState">Draft changes</span><button class="button button-primary" id="saveDate">Save date</button></div></div><div class="date-preview"><div class="eyebrow">A DAY TO KEEP</div><div class="date-flower">✳</div><div class="date-day" id="dateDay">27</div><div class="date-month" id="dateMonth">DECEMBER 2026</div><div class="date-label-preview" id="dateLabelPreview">WEDDING DAY</div></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div class="eyebrow">04 / PERSONALISE THE EXPERIENCE</div><h1>Device <em>settings</em></h1><p class="muted">Choose how memories should appear on the circular display.</p></div>
+        <div class="settings-list panel">
+          <div class="setting-row"><div><b>Display theme</b><small>Visual mood for the memory screens</small></div><select id="themeSelect"><option>Elegant and romantic</option><option>Minimal black and silver</option><option>Soft floral</option></select></div>
+          <div class="setting-row"><div><b>Slideshow interval</b><small>Time between photographs</small></div><select id="slideInterval"><option value="3">3 seconds</option><option value="5" selected>5 seconds</option><option value="8">8 seconds</option><option value="12">12 seconds</option></select></div>
+          <div class="setting-row"><div><b>Photo transition</b><small>How the next memory appears</small></div><select id="transitionSelect"><option>Fade</option><option>Slide</option><option>Instant</option></select></div>
+          <div class="setting-row"><div><b>Home screen</b><small>What appears when the device wakes</small></div><select id="homeScreen"><option>Cover photo and date</option><option>Clock and date</option><option>Couple names</option></select></div>
+          <div class="setting-row"><div><b>Screen brightness</b><small>Planned device brightness level</small></div><input id="brightness" type="range" min="20" max="100" value="75"><span id="brightnessValue">75%</span></div>
+        </div>
+        <div class="notice"><span>ⓘ</span><p>These are design preferences in the Phase 1 interface. They will control the physical display after the device firmware is integrated.</p></div>
+      </section>
+
+      <section class="page" id="page-transfer">
+        <div class="page-heading"><div class="eyebrow">05 / DEVICE COMMUNICATION</div><h1>Transfer <em>center</em></h1><p class="muted">Review your collection and prepare it for a future wireless sync.</p></div>
+        <div class="panel transfer-card"><div class="transfer-icon">⇧</div><div><div class="eyebrow">LOCAL DEVICE CONNECTION</div><h2>Waiting for your MINI</h2><p class="muted">The ESP32 hotspot and transfer service will be connected in Phase 4 and 5.</p></div><span class="tag amber-tag">NOT CONNECTED</span></div>
+        <div class="panel transfer-summary"><div class="panel-head"><div><div class="eyebrow">SYNC CHECKLIST</div><h3>Ready-to-transfer content</h3></div><span class="tag">PREVIEW</span></div><div class="check-row"><span>Photo collection</span><b id="transferPhotos">0 selected</b></div><div class="check-row"><span>Couple details</span><b id="transferNames">Not saved</b></div><div class="check-row"><span>Wedding date</span><b id="transferDate">27 Dec 2026</b></div><div class="check-row"><span>Storage target</span><b>16 GB microSD</b></div><div class="package-actions"><button class="button button-primary" id="exportPackage">Export complete package ↓</button><button class="button button-quiet" id="restorePackage">Restore package ↑</button><input id="packageInput" type="file" accept="application/json,.json" hidden></div><small class="field-hint">The package includes compressed photos, captions, names, message, special memory, wedding date and settings. Keep a backup somewhere safe.</small><button class="button button-disabled" disabled>Sync to device <span>↗</span></button><small class="field-hint">Wireless sync remains disabled until the ESP32 transfer protocol is implemented and tested.</small></div>
+      </section>
+
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button class="mobile-nav-item active" data-page="overview"><span>⌂</span><small>Home</small></button>
+        <button class="mobile-nav-item" data-page="photos"><span>▧</span><small>Photos</small></button>
+        <button class="mobile-nav-item" data-page="story"><span>♡</span><small>Story</small></button>
+        <button class="mobile-nav-item" data-page="date"><span>◷</span><small>Date</small></button>
+        <button class="mobile-nav-item" data-page="settings"><span>⚙</span><small>Settings</small></button>
+      </nav>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script src="phase3.js"></script>
+</body>
+</html>
