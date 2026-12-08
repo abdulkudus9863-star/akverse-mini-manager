@@ -1,5 +1,5 @@
-const pages=["overview","photos","story","date","settings","transfer"];
-const titles={overview:"Overview",photos:"Photo gallery",story:"Love story",date:"Special date",settings:"Device settings",transfer:"Transfer center"};
+const pages=["overview","photos","story","date","virtual-mini","settings","transfer"];
+const titles={overview:"Overview",photos:"Photo gallery",story:"Love story",date:"Special date","virtual-mini":"Virtual Mini",settings:"Device settings",transfer:"Transfer center"};
 const $=id=>document.getElementById(id);
 let photos=[],activeFilter="all",db=null,storySaved=false,dateSaved=false;
 const DB_NAME="akverse-mini-manager",DB_VERSION=2,STORE="photos",CONTENT_STORE="content";
