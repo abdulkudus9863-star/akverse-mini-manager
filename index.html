@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#090a0c">
   <title>AKVERSE MINI Manager</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="virtual-mini.css">
 </head>
 <body>
   <div class="app-shell">
@@ -21,6 +22,7 @@
         <button class="nav-item" data-page="story"><span>♡</span> Love story</button>
         <button class="nav-item" data-page="date"><span>◷</span> Special date</button>
         <button class="nav-item" data-page="settings"><span>⚙</span> Device settings</button>
+        <button class="nav-item" data-page="virtual"><span>◉</span> Virtual Mini</button>
       </nav>
       <div class="side-bottom">
         <div class="connection-mini"><span class="status-dot"></span><span><b>Local workspace</b><small>Hardware not connected</small></span></div>
@@ -113,17 +115,33 @@
         <div class="panel transfer-summary"><div class="panel-head"><div><div class="eyebrow">SYNC CHECKLIST</div><h3>Ready-to-transfer content</h3></div><span class="tag">PREVIEW</span></div><div class="check-row"><span>Photo collection</span><b id="transferPhotos">0 selected</b></div><div class="check-row"><span>Couple details</span><b id="transferNames">Not saved</b></div><div class="check-row"><span>Wedding date</span><b id="transferDate">27 Dec 2026</b></div><div class="check-row"><span>Storage target</span><b>16 GB microSD</b></div><div class="package-actions"><button class="button button-primary" id="exportPackage">Export complete package ↓</button><button class="button button-quiet" id="restorePackage">Restore package ↑</button><input id="packageInput" type="file" accept="application/json,.json" hidden></div><small class="field-hint">The package includes compressed photos, captions, names, message, special memory, wedding date and settings. Keep a backup somewhere safe.</small><button class="button button-disabled" disabled>Sync to device <span>↗</span></button><small class="field-hint">Wireless sync remains disabled until the ESP32 transfer protocol is implemented and tested.</small></div>
       </section>
 
+<section class="page virtual-page" id="page-virtual">
+ <div class="page-heading virtual-heading"><div class="eyebrow">PHASE 4 / VIRTUAL DEVICE LAB</div><h1>Virtual <em>Mini</em></h1><p class="muted">Explore the device, test its screens and preview the memories saved in your Manager.</p></div>
+ <div class="virtual-workspace">
+ <section class="virtual-stage panel"><div class="virtual-stage-top"><div><span class="eyebrow">DEVICE PREVIEW</span><div class="virtual-device-name">AKVERSE MINI <span class="virtual-live-dot"></span></div></div><span class="tag">SIMULATED</span></div>
+ <div class="device-stage"><div class="device-3d" id="virtualDevice"><div class="device-bezel"><div class="device-glass"><div class="mini-screen" id="miniScreen"><div class="mini-status"><span id="miniClock">--:--</span><span>♡</span></div><div class="mini-screen-content" id="miniScreenContent"><div class="mini-home-date">27 DEC 2026</div><div class="mini-home-heart">♡</div><div class="mini-home-names">Samina &amp; Tashinul</div><div class="mini-home-caption">A LITTLE WORLD OF MEMORIES</div></div><div class="mini-screen-nav"><span>●</span><span>○</span><span>○</span></div></div></div><span class="device-crown"></span><span class="device-back-label">AKVERSE MINI · CONCEPT 01</span></div></div></div>
+ <div class="device-hint">Drag to rotate · Tap a control to explore</div><div class="virtual-quick-controls"><button class="button button-quiet" id="virtualPrev" type="button">← Previous</button><button class="button button-primary" id="virtualNext" type="button">Next screen →</button></div></section>
+ <aside class="virtual-controls panel"><div class="virtual-control-heading"><div><span class="eyebrow">CONTROL STUDIO</span><h2>Device controls</h2></div><span class="virtual-control-icon">⌘</span></div>
+ <div class="virtual-screen-picker" id="virtualScreenPicker"><button class="virtual-screen-tab active" data-screen="home">⌂<span>Home</span></button><button class="virtual-screen-tab" data-screen="gallery">▧<span>Gallery</span></button><button class="virtual-screen-tab" data-screen="story">♡<span>Story</span></button><button class="virtual-screen-tab" data-screen="date">◷<span>Date</span></button><button class="virtual-screen-tab" data-screen="music">♫<span>Music</span></button><button class="virtual-screen-tab" data-screen="settings">⚙<span>Settings</span></button></div>
+ <div class="virtual-current-info"><span class="eyebrow">CURRENT SCREEN</span><b id="virtualScreenLabel">Home screen</b><small id="virtualScreenDescription">A personal welcome with the couple's details.</small></div>
+ <div class="virtual-control-block"><div class="virtual-control-label"><b>Photo playback</b><span id="virtualPhotoPosition">0 / 0</span></div><div class="virtual-control-buttons"><button class="button button-quiet" id="virtualPhotoPrev">‹</button><button class="button button-quiet" id="virtualSlideshow">▶ Start slideshow</button><button class="button button-quiet" id="virtualPhotoNext">›</button></div></div>
+ <div class="virtual-control-block"><div class="virtual-control-label"><b>Display brightness</b><span id="virtualBrightnessValue">75%</span></div><input id="virtualBrightness" class="virtual-range" type="range" min="20" max="100" value="75"></div>
+ <div class="virtual-control-block"><div class="virtual-control-label"><b>Power simulation</b><span class="virtual-simulated-label">SIMULATED</span></div><button class="button button-quiet virtual-sleep-button" id="virtualSleep">☾ Enter sleep mode</button></div>
+ <div class="virtual-device-status"><div><span class="virtual-status-dot"></span><b>Virtual device active</b></div><small>Battery and storage values are simulated. No ESP32 is connected.</small></div></aside></div>
+ <div class="virtual-bottom-note"><span>ⓘ</span><p>Preview uses photos and saved memory details in this browser. Manager changes appear here automatically. This is a software simulation, not a live hardware connection.</p></div>
+ </section>
       <nav class="mobile-nav" aria-label="Mobile navigation">
         <button class="mobile-nav-item active" data-page="overview"><span>⌂</span><small>Home</small></button>
         <button class="mobile-nav-item" data-page="photos"><span>▧</span><small>Photos</small></button>
         <button class="mobile-nav-item" data-page="story"><span>♡</span><small>Story</small></button>
         <button class="mobile-nav-item" data-page="date"><span>◷</span><small>Date</small></button>
-        <button class="mobile-nav-item" data-page="settings"><span>⚙</span><small>Settings</small></button>
+        <button class="mobile-nav-item" data-page="settings"><span>⚙</span><small>Settings</small></button><button class="mobile-nav-item" data-page="virtual"><span>◉</span><small>Virtual</small></button>
       </nav>
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
   <script src="phase3.js"></script>
+  <script src="virtual-mini.js"></script>
 </body>
 </html>
