@@ -32,3 +32,14 @@ Use a modern browser with IndexedDB, FileReader, Blob and Canvas support. The ap
 ## Device target
 
 AKVERSE MINI · 1.28-inch circular 240×240 display · 16 GB photo storage target · local ESP32-hosted Wi-Fi application (planned).
+
+## Phase 4.1 — Virtual Mini mobile experience
+
+- Dedicated Virtual Mini navigation section.
+- CSS 3D circular device preview with pointer/touch drag rotation.
+- Simulated Home, Gallery, Story, Special Day, Music information and Settings screens.
+- Screen selection, previous/next navigation, photo browsing and slideshow.
+- Simulated brightness and sleep/wake controls.
+- Reads existing photos and memory records from the same IndexedDB database; does not modify Manager records.
+- Responsive mobile-first layout; no third-party 3D library required.
+- Battery, storage and physical hardware connectivity are not represented as live values.
